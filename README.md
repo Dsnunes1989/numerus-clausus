@@ -2,7 +2,7 @@
 
 # Numerus clausus
 
-Painel com a ocupação diária das unidades prisionais paulistas, a partir dos números publicados pela Secretaria da Administração Penitenciária (SAP-SP) na página [Unidades Prisionais](https://www1.sap.sp.gov.br/sp/unidades-prisionais/unidades-prisionais.html). O foco é o semiaberto da 4ª Região Administrativa Judiciária, mas a coleta cobre todas as unidades do Estado. O painel inclui um gerador de manifestação, que monta a peça com os números do dia. O gerador foi feito só para a 4ª RAJ: responde à decisão padrão do DEECRIM de Campinas e usa a lista de unidades que ela indica; não serve para outras regiões sem ser refeito.
+Repositório diário da ocupação das unidades prisionais paulistas, a partir dos números publicados pela Secretaria da Administração Penitenciária (SAP-SP) na página [Unidades Prisionais](https://www1.sap.sp.gov.br/sp/unidades-prisionais/unidades-prisionais.html). A coleta cobre todas as unidades do Estado e guarda o arquivo original de cada data. O painel mostra a ocupação por unidade e por regime (semiaberto, fechado e provisórios), com atenção especial à 4ª Região Administrativa Judiciária, e permite baixar a série completa em planilha.
 
 Painel independente. Não é publicação oficial da SAP nem da Defensoria Pública.
 
@@ -12,7 +12,7 @@ Painel independente. Não é publicação oficial da SAP nem da Defensoria Públ
 - **Publicação.** O site (`index.html`, `assets/`, `data/`) é publicado pelo GitHub Pages a cada coleta e a cada alteração no repositório.
 - **Regime fechado.** A aba Regime fechado soma, em cada unidade, tudo o que não é semiaberto (fechado, provisórios, prisão civil, RDD e hospital), que é o recorte em que a SAP informa as vagas "em regime fechado".
 - **Baixar dados.** A aba Baixar dados monta, no navegador, uma planilha .xlsx e arquivos CSV (formato do Excel em português) com toda a série registrada.
-- **Privacidade.** O que se digita no gerador de manifestação fica no navegador de quem usa; nada é enviado.
+- **Privacidade.** A página não usa cookies nem ferramentas de rastreamento.
 
 ## Arquivos
 

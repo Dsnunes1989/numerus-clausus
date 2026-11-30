@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Numerus clausus | Lotação prisional em SP</title>
-<meta name="description" content="Numerus clausus: ocupação diária das unidades prisionais paulistas, com foco no semiaberto da 4ª RAJ, a partir dos dados da SAP-SP, e gerador de manifestação.">
+<meta name="description" content="Numerus clausus: repositório diário da ocupação das unidades prisionais paulistas, por unidade e por regime, a partir dos dados da SAP-SP, com série histórica e dados para baixar.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -248,17 +248,12 @@ a { color: inherit; }
           <svg class="ls-marca-simbolo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="ls-ms-bloco" x="6" y="20" width="52" height="38" rx="5"/><g class="ls-ms-grade" stroke-width="4.5" stroke-linecap="round"><line x1="17" y1="28" x2="17" y2="50"/><line x1="27" y1="28" x2="27" y2="50"/><line x1="47" y1="28" x2="47" y2="50"/></g><line class="ls-ms-excesso" x1="37" y1="4.5" x2="37" y2="50" stroke-width="4.5" stroke-linecap="round"/></svg>
           <div class="ls-marca-texto">
             <h1 class="ls-marca-nome"><i lang="la">Numerus clausus</i></h1>
-            <p class="ls-marca-sub">Lotação prisional em São Paulo e semiaberto da 4ª RAJ, com os dados diários da SAP</p>
+            <p class="ls-marca-sub">Repositório diário da lotação prisional em São Paulo, com os dados da SAP</p>
           </div>
         </div>
-        <p class="ls-lede">Em <b data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=raj4-Masculino" data-fmt="texto">—</b>, os pavilhões de semiaberto das unidades masculinas que o DEECRIM da 4ª RAJ indica para início de pena estavam com <b data-draw="valor" data-source="listadas_resumo" data-field="sa_taxa" data-where="chave=Masculino" data-fmt="pct">—</b> de ocupação. Somando a unidade inteira, <b data-draw="valor" data-source="listadas_resumo" data-field="n_est_1375" data-where="chave=Masculino">—</b> dessas unidades passavam de 137,5%. O sistema prisional do Estado, como um todo, operava com <b data-draw="valor" data-source="geral" data-field="ocupacao" data-where="chave=estado" data-fmt="pct">—</b> de ocupação, e o fechado e provisórios, com <b data-draw="valor" data-source="fechado_resumo" data-field="ocupacao" data-where="chave=estado" data-fmt="pct">—</b>.</p>
+        <p class="ls-lede">Em <b data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=raj4-Masculino" data-fmt="texto">—</b>, o sistema prisional do Estado operava com <b data-draw="valor" data-source="geral" data-field="ocupacao" data-where="chave=estado" data-fmt="pct">—</b> de ocupação. O fechado e provisórios estavam em <b data-draw="valor" data-source="fechado_resumo" data-field="ocupacao" data-where="chave=estado" data-fmt="pct">—</b> no Estado e em <b data-draw="valor" data-source="fechado_resumo" data-field="ocupacao" data-where="chave=raj4" data-fmt="pct">—</b> na 4ª RAJ. O painel registra todos os dias os números que a SAP publica, guarda o arquivo original de cada data e permite baixar a série completa.</p>
         <p class="ls-src">Fonte: <a href="https://www1.sap.sp.gov.br/sp/unidades-prisionais/unidades-prisionais.html" target="_blank" rel="noopener">SAP-SP, página Unidades Prisionais</a>, com registro diário desde 28/10/2026.</p>
       </div>
-      <aside class="ls-chamada" aria-labelledby="chamada-titulo">
-        <h2 id="chamada-titulo">Pessoa intimada a se apresentar no semiaberto?</h2>
-        <p>Se a decisão é do DEECRIM da 4ª RAJ, o gerador monta o pedido de reconsideração com a ocupação do dia.</p>
-        <button type="button" class="ls-btn ls-btn-main" data-ir="manifestacao">Gerar manifestação</button>
-      </aside>
     </div>
     <nav class="ls-tabs" role="tablist" aria-label="Seções do painel">
       <button type="button" role="tab" id="tab-resumo" data-aba="resumo" aria-selected="true">Resumo</button>
@@ -268,7 +263,6 @@ a { color: inherit; }
       <button type="button" role="tab" id="tab-fechado" data-aba="fechado" aria-selected="false">Regime fechado</button>
       <button type="button" role="tab" id="tab-estado" data-aba="estado" aria-selected="false">Semiaberto no Estado</button>
       <button type="button" role="tab" id="tab-trajetoria" data-aba="trajetoria" aria-selected="false">Trajetória</button>
-      <button type="button" role="tab" id="tab-manifestacao" data-aba="manifestacao" aria-selected="false">Gerar manifestação</button>
       <button type="button" role="tab" id="tab-dados" data-aba="dados" aria-selected="false">Baixar dados</button>
       <button type="button" role="tab" id="tab-metodo" data-aba="metodo" aria-selected="false">Método e normas</button>
     </nav>
@@ -621,101 +615,6 @@ a { color: inherit; }
   </section>
   </div>
 
-  <div class="ls-panel" id="aba-manifestacao" role="tabpanel" aria-labelledby="tab-manifestacao" hidden>
-    <section class="ls-sec" id="manifestacao">
-      <div class="ls-sec-head">
-        <h2>Gerar manifestação (4ª RAJ)</h2>
-        <p>Preencha os campos e a peça se monta <span class="ls-wide">ao lado</span><span class="ls-narrow">logo abaixo</span>, com os números do último registro da SAP. Depois, copie para o Word ou para o editor do sistema.</p>
-      </div>
-      <div class="ls-aviso" role="note">
-        <p><b>Só para a 4ª RAJ.</b> A peça responde à decisão padrão do DEECRIM de Campinas e usa as unidades que ela indica. Em outras regiões, precisa ser refeita.</p>
-      </div>
-      <div class="ls-gerador">
-      <div class="ls-card ls-gerador-form">
-        <div class="ls-form">
-          <label class="ls-field" for="f-processo">Número da execução<input id="f-processo" type="text" autocomplete="off" placeholder="0000000-00.0000.8.26.0502"></label>
-          <label class="ls-field" for="f-nome">Parte executada<input id="f-nome" type="text" autocomplete="off" placeholder="Nome completo"></label>
-          <label class="ls-field" for="f-var">A parte executada é<select id="f-var"><option value="m">Homem (unidades masculinas)</option><option value="f">Mulher (unidades femininas)</option></select></label>
-          <label class="ls-field" for="f-cidade">Cidade<input id="f-cidade" type="text" autocomplete="off" placeholder="Limeira"></label>
-          <label class="ls-field" for="f-papel">Quem assina<select id="f-papel"><option value="d">Defensoria Pública</option><option value="a">Advocacia</option></select></label>
-          <label class="ls-field" for="f-defensor">Nome de quem assina<input id="f-defensor" type="text" autocomplete="off" placeholder="Nome completo"></label>
-          <label class="ls-field" for="f-oab" data-papel="a" hidden>OAB/SP nº<input id="f-oab" type="text" autocomplete="off" placeholder="000.000"></label>
-        </div>
-        <fieldset class="ls-checks" style="border:0;padding:0;margin:0;">
-          <legend class="ls-label" style="margin-bottom:6px;">Critérios do item 7 do Comunicado CG nº 602/2025 presentes no caso</legend>
-          <label><input type="checkbox" class="f-crit" id="f-crit-1" value="1"> Crime cometido sem violência ou grave ameaça</label>
-          <label><input type="checkbox" class="f-crit" id="f-crit-2" value="2"> Crime não hediondo</label>
-          <label><input type="checkbox" class="f-crit" id="f-crit-3" value="3"> Mulher gestante, lactante, mãe ou responsável por criança ou pessoa com deficiência</label>
-          <label><input type="checkbox" class="f-crit" id="f-crit-4" value="4"> Pessoa idosa, com doença grave ou com deficiência</label>
-          <label><input type="checkbox" class="f-crit" id="f-crit-5" value="5"> Lapso para benefício próximo do vencimento</label>
-        </fieldset>
-        <div class="ls-actions">
-          <button type="button" class="ls-btn ls-btn-main" id="ls-copiar-rico"><span data-st="0">Copiar para Word ou editor do sistema</span><span data-st="1" hidden>Copiado com formatação</span><span data-st="2" hidden>Texto selecionado: tecle Ctrl+C</span></button>
-          <button type="button" class="ls-btn" id="ls-copiar-texto"><span data-st="0">Copiar só o texto</span><span data-st="1" hidden>Texto copiado</span><span data-st="2" hidden>Texto selecionado: tecle Ctrl+C</span></button>
-        </div>
-        <p class="ls-note">Os trechos em amarelo pedem conferência antes do protocolo. No Word, cole com Ctrl+V. No editor do sistema, se a tabela não aparecer, use "Copiar só o texto".</p>
-      </div>
-      <div class="ls-paper-box">
-        <article class="ls-paper" id="peca" style="font-family:Arial, Helvetica, sans-serif;font-size:12pt;">
-          <p style="margin:0 0 24pt 0;text-align:justify;font-weight:bold;line-height:1.5;">EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DO DEECRIM DA 4ª RAJ – CAMPINAS/SP</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;line-height:1.5;"><b>Execução nº</b> <span data-draw="campo" data-campo="processo" data-vazio="[número da execução]">—</span><br><b>Parte executada:</b> <span data-draw="campo" data-campo="nome" data-vazio="[nome da parte executada]">—</span></p>
-                    <p data-papel="d" style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">A <b>DEFENSORIA PÚBLICA DO ESTADO DE SÃO PAULO</b>, nos autos em epígrafe, diante da decisão que determinou a intimação da parte executada para se apresentar, no prazo de 5 (cinco) dias, em uma das unidades de regime semiaberto relacionadas, sob pena de expedição de mandado de prisão ou de regressão de regime, vem requerer a sua <b>RECONSIDERAÇÃO, COM URGÊNCIA</b>, pelas razões a seguir.</p>
-          <p data-papel="a" hidden style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;"><b><span data-draw="campo" data-campo="nome" data-vazio="[nome da parte executada]">—</span></b>, já qualificado(a) nos autos em epígrafe, por seu(sua) advogado(a) que esta subscreve, diante da decisão que determinou a sua intimação para se apresentar, no prazo de 5 (cinco) dias, em uma das unidades de regime semiaberto relacionadas, sob pena de expedição de mandado de prisão ou de regressão de regime, vem requerer a sua <b>RECONSIDERAÇÃO, COM URGÊNCIA</b>, pelas razões a seguir.</p>
-          <p style="margin:18pt 0 12pt 0;text-align:justify;font-weight:bold;line-height:1.5;">I – A SAP NÃO INDICOU UNIDADES COM VAGA</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">A decisão se apoia na informação de vagas prestada no Pedido de Providências nº 0012533-71.2022.8.26.0502. Naquele expediente, porém, a Secretaria da Administração Penitenciária não indicou nenhuma unidade com vaga. Limitou-se a informar, em termos genéricos (fls. 49 e 55):</p>
-          <p style="margin:0 0 12pt 4cm;text-align:justify;font-size:10pt;line-height:1.15;">"(...) a existência, por ora, de vagas em unidades prisionais de regime semiaberto, que serão disponibilizadas aos sentenciados, conforme os parâmetros estabelecidos no artigo 4º da Resolução nº 05, de 25 de novembro de 2016, do Conselho Nacional de Política Criminal e Penitenciária. Ressalto que, para a efetiva disponibilização da vaga e definição da unidade prisional de destino, serão considerados o perfil e a classificação carcerária do sentenciado (...)."</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">A informação é provisória, não aponta unidade e condiciona a vaga à classificação do sentenciado. O expediente, ademais, foi arquivado em 15/08/2025 (fls. 96), justamente porque a fiscalização das vagas passou a ser diária, por meio de painel enviado pela SAP ao DEECRIM (Comunicado CG nº 602/2025).</p>
-          <p style="margin:18pt 0 12pt 0;text-align:justify;font-weight:bold;line-height:1.5;">II – A UNIDADE DEVE SER INDICADA CONFORME A OCUPAÇÃO ATUAL</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">O Comunicado CG nº 602/2025 determina expressamente:</p>
-          <p style="margin:0 0 12pt 4cm;text-align:justify;font-size:10pt;line-height:1.15;">"5. As Unidades deverão observar a ocupação atual das unidades prisionais para indicar onde o sentenciado deve se apresentar para início do cumprimento do regime semiaberto, nos termos do Comunicado CG nº 67/2025."</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">A decisão, contudo, relacionou todas as unidades de semiaberto da região, inclusive as que estão acima da capacidade, e deixou a escolha à parte executada. Não houve consulta à ocupação atual nem à classificação exigida pela própria SAP.</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">No mesmo sentido, o art. 23 da Resolução CNJ nº 417/2021, com a redação dada pela Resolução CNJ nº 474/2022, determina que a pessoa condenada ao regime semiaberto seja intimada para dar início ao cumprimento da pena previamente à expedição de mandado de prisão, observada a Súmula Vinculante 56. A intimação pressupõe, portanto, vaga efetivamente existente em unidade determinada. Sem ela, não se pode impor a apresentação sob pena de prisão.</p>
-          <p style="margin:18pt 0 12pt 0;text-align:justify;font-weight:bold;line-height:1.5;">III – AS UNIDADES INDICADAS NÃO TÊM VAGA</p>
-          <div data-var="m">
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Segundo os dados publicados pela SAP, com população de <span data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=raj4-Masculino" data-fmt="texto">—</span>, as unidades masculinas relacionadas na decisão apresentam a seguinte ocupação:</p>
-            <table id="peca-tabela-m" data-source="listadas" data-row-key="unidade_id" style="border-collapse:collapse;width:100%;margin:0 0 6pt 0;font-size:10pt;line-height:1.2;"><thead><tr><th data-field="unidade" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:left;">Unidade indicada</th><th data-field="sa_taxa" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:right;">Pavilhão de semiaberto</th><th data-field="est_taxa" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:right;">Unidade inteira</th></tr></thead><tbody data-draw="peca-tabela" data-sexo="Masculino"></tbody></table>
-            <p style="margin:0 0 12pt 0;font-size:9pt;line-height:1.2;text-align:justify;">Fonte: SAP-SP, página Unidades Prisionais (www1.sap.sp.gov.br/sp/unidades-prisionais), população de <span data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=estado-Masculino" data-fmt="texto">—</span>. Em cada célula: ocupação (presos/vagas). Unidade inteira: soma de todos os pavilhões da unidade.</p>
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;"><span data-draw="valor" data-source="listadas_resumo" data-field="n_pav_100" data-where="chave=Masculino">—</span> dos <span data-draw="valor" data-source="listadas_resumo" data-field="n" data-where="chave=Masculino">—</span> pavilhões de semiaberto estão acima da capacidade, com ocupação conjunta de <span data-draw="valor" data-source="listadas_resumo" data-field="sa_taxa" data-where="chave=Masculino" data-fmt="pct">—</span>. Somando a população de toda a unidade, <span data-draw="valor" data-source="listadas_resumo" data-field="n_est_1375" data-where="chave=Masculino">—</span> delas superam 137,5% da capacidade, patamar a partir do qual a Resolução CNPCP nº 05/2016 prevê plano obrigatório de redução da superlotação, com metas e filtro de controle da porta de entrada (art. 4º, <i>caput</i> e § 1º).</p>
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">A lotação deve ser aferida pelo estabelecimento, e não pelo pavilhão. A Resolução CNPCP nº 05/2016 dispõe sobre a lotação máxima "nos estabelecimentos penais" e, no art. 4º, toma como referência a "unidade penal"; a Lei de Execução Penal exige que o estabelecimento tenha "lotação compatível com a sua estrutura e finalidade" (art. 85). Nas unidades mistas, o pavilhão de semiaberto não é um estabelecimento autônomo: integra a mesma unidade prisional, que a própria SAP informa como uma só, e depende da mesma estrutura de alimentação, saúde, segurança e pessoal que atende toda a população do estabelecimento. A superlotação do conjunto alcança, portanto, também quem é encaminhado ao semiaberto.</p>
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Não se discute, aqui, a separação do semiaberto em ala própria. Discute-se a existência de vaga. Medida pela lotação do estabelecimento, como exigem a Resolução CNPCP nº 05/2016 e o art. 85 da LEP, não há vaga nas unidades que estão acima da capacidade, e a decisão não indica unidade determinada que esteja abaixo dela.</p>
-          </div>
-          <div data-var="f" hidden>
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Segundo os dados publicados pela SAP, com população de <span data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=raj4-Feminino" data-fmt="texto">—</span>, as unidades femininas relacionadas na decisão apresentam a seguinte ocupação:</p>
-            <table id="peca-tabela-f" data-source="listadas" data-row-key="unidade_id" style="border-collapse:collapse;width:100%;margin:0 0 6pt 0;font-size:10pt;line-height:1.2;"><thead><tr><th data-field="unidade" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:left;">Unidade indicada</th><th data-field="sa_taxa" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:right;">Pavilhão de semiaberto</th><th data-field="est_taxa" style="border:1px solid #000000;padding:3pt 5pt;font-weight:bold;text-align:right;">Unidade inteira</th></tr></thead><tbody data-draw="peca-tabela" data-sexo="Feminino"></tbody></table>
-            <p style="margin:0 0 12pt 0;font-size:9pt;line-height:1.2;text-align:justify;">Fonte: SAP-SP, página Unidades Prisionais (www1.sap.sp.gov.br/sp/unidades-prisionais), população de <span data-draw="valor" data-source="resumo" data-field="data_br" data-where="chave=estado-Masculino" data-fmt="texto">—</span>. Em cada célula: ocupação (presos/vagas). Unidade inteira: soma de todos os pavilhões da unidade.</p>
-            <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Para as mulheres, a Resolução CNPCP nº 05/2016 não admite tolerância:</p><p style="margin:0 0 12pt 4cm;text-align:justify;font-size:10pt;line-height:1.15;">"Art. 5º Em relação às mulheres, fica expressamente proibida a permanência em estabelecimentos penais (...) cuja lotação esteja acima de sua capacidade (...)."</p><p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Somada a unidade inteira, <span data-draw="valor" data-source="listadas_resumo" data-field="n_est_100" data-where="chave=Feminino">—</span> das <span data-draw="valor" data-source="listadas_resumo" data-field="n" data-where="chave=Feminino">—</span> unidades femininas relacionadas estão acima da capacidade e não podem receber a executada. A decisão, ao listá-las indistintamente, deixa à própria executada o risco de se apresentar em estabelecimento onde a sua permanência é proibida. A indicação, se for o caso, deve recair apenas sobre unidade abaixo da capacidade e compatível com a classificação da executada.</p>
-          </div>
-          <p style="margin:18pt 0 12pt 0;text-align:justify;font-weight:bold;line-height:1.5;">IV – A CONSEQUÊNCIA: SÚMULA VINCULANTE 56 E A ORDEM DO RE 641.320</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Nos termos da Súmula Vinculante 56, "a falta de estabelecimento penal adequado não autoriza a manutenção do condenado em regime prisional mais gravoso, devendo-se observar, nessa hipótese, os parâmetros fixados no RE 641.320/RS". Havendo déficit de vagas, o RE 641.320/RS indica, nesta ordem, a saída antecipada, a liberdade eletronicamente monitorada e, até que essas medidas estejam estruturadas, a prisão domiciliar.</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Para quem ainda não iniciou o cumprimento, a providência que antecede todas as outras é não impor a apresentação enquanto não houver vaga em unidade determinada. É o que permitem o art. 23 da Resolução CNJ nº 417/2021 e o item 3.2 do Comunicado CG nº 67/2025, que autoriza o juízo, na falta de vaga, a fixar prazo para que a SAP a providencie ou a substituir a privação de liberdade por monitoração eletrônica ou prisão domiciliar. Os pedidos a seguir observam essa ordem, de modo que a prisão domiciliar não é requerida como primeira opção (STJ, Tema 993).</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">O item 7 do Comunicado CG nº 602/2025 sugere critérios para essas situações. No caso, estão presentes:</p>
-          <div>
-            <p data-crit="1" hidden style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">– crime cometido sem violência ou grave ameaça</p>
-            <p data-crit="2" hidden style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">– crime não hediondo</p>
-            <p data-crit="3" hidden style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">– mulher gestante, lactante, mãe ou responsável por criança ou pessoa com deficiência</p>
-            <p data-crit="4" hidden style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">– pessoa idosa, com doença grave ou com deficiência</p>
-            <p data-crit="5" hidden style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">– lapso para benefício próximo do vencimento</p>
-            <p data-crit="0" style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;"><span class="ls-mark">[marque, no formulário, os critérios presentes no caso]</span></p>
-          </div>
-          <p style="margin:18pt 0 12pt 0;text-align:justify;font-weight:bold;line-height:1.5;">V – PEDIDOS</p>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Ante o exposto, <span data-papel="d">a Defensoria Pública </span>requer:</p>
-          <div>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">a) a reconsideração da decisão;</p>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">b) com urgência, a suspensão do prazo de apresentação e da cominação de mandado de prisão e de regressão, até a apreciação deste pedido;</p>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">c) a suspensão da obrigação de apresentação até que se indique unidade específica com vaga, conforme a ocupação atual e a classificação da parte executada, excluídas as unidades acima da capacidade (item 5 do Comunicado CG nº 602/2025; art. 23 da Resolução CNJ nº 417/2021), com a fixação de prazo para que a SAP providencie a vaga (item 3.2 do Comunicado CG nº 67/2025) e a juntada aos autos do painel diário de ocupação;</p>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">d) subsidiariamente, se não houver vaga no prazo fixado, o início do cumprimento da pena com monitoração eletrônica (RE 641.320/RS; item 3.2 do Comunicado CG nº 67/2025);</p>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">e) ainda subsidiariamente, a prisão domiciliar, enquanto não houver vaga em unidade que não esteja acima da capacidade (Súmula Vinculante 56; RE 641.320/RS);</p>
-            <p style="margin:0 0 6pt 2cm;text-indent:-0.6cm;padding-left:0.6cm;text-align:justify;line-height:1.5;">f) em qualquer hipótese, que a decisão se manifeste expressamente sobre a incidência da Súmula Vinculante 56 ao caso.</p>
-          </div>
-          <p style="margin:0 0 12pt 0;text-align:justify;text-indent:2cm;line-height:1.5;">Termos em que, pede deferimento.</p>
-          <p style="margin:0 0 12pt 0;text-align:right;line-height:1.5;"><span data-draw="campo" data-campo="cidade" data-vazio="[Cidade]">—</span>, data do protocolo.</p>
-          <p style="margin:24pt 0 0 0;text-align:center;line-height:1.5;"><b><span data-draw="campo" data-campo="defensor" data-vazio="[nome de quem assina]">—</span></b><br><span data-papel="d">Defensor(a) Público(a) do Estado de São Paulo</span><span data-papel="a" hidden>Advogado(a) – OAB/SP nº <span data-draw="campo" data-campo="oab" data-vazio="[número]">—</span></span></p>
-        </article>
-      </div>
-      </div>
-    </section>
-  </div>
-
   <div class="ls-panel" id="aba-dados" role="tabpanel" aria-labelledby="tab-dados" hidden>
   <section class="ls-sec" id="dados">
     <div class="ls-sec-head">
@@ -805,9 +704,9 @@ a { color: inherit; }
 </div>
 
 <footer class="ls-rodape" lang="pt-BR">
-  <p><i lang="la">Numerus clausus</i> é um painel independente, feito a partir dos dados públicos da Secretaria da Administração Penitenciária (SAP-SP). Não é publicação oficial da SAP nem da Defensoria Pública. Os números são calculados a partir do que a SAP publica e podem conter erros de leitura ou de classificação: confira a fonte antes de usar em juízo. O método está na aba <a href="#metodo">Método e normas</a>. O gerador de manifestação foi feito só para a 4ª RAJ.</p>
+  <p><i lang="la">Numerus clausus</i> é um painel independente, feito a partir dos dados públicos da Secretaria da Administração Penitenciária (SAP-SP). Não é publicação oficial da SAP nem da Defensoria Pública. Os números são calculados a partir do que a SAP publica e podem conter erros de leitura ou de classificação: confira a fonte antes de usar em juízo. O método está na aba <a href="#metodo">Método e normas</a>.</p>
   <p>A coleta roda uma vez por dia. Os números registrados e o arquivo original publicado pela SAP em cada data ficam guardados no repositório <a href="https://github.com/Dsnunes1989/numerus-clausus" target="_blank" rel="noopener">Dsnunes1989/numerus-clausus</a>.</p>
-  <p>Esta página não usa cookies nem ferramentas de rastreamento. O que se digita no gerador de manifestação não sai deste navegador; cidade, nome de quem assina e número da OAB ficam guardados nele para a próxima vez.</p>
+  <p>Esta página não usa cookies nem ferramentas de rastreamento.</p>
 </footer>
 
 <script>
@@ -1611,42 +1510,6 @@ a { color: inherit; }
     }));
   });
 
-  dash.draw('peca-tabela', (tb) => {
-    const o = dash.data('listadas');
-    if (o.status !== 'ok') { tb.replaceChildren(); return; }
-    const rs = o.data.filter((r) => r.sexo === tb.dataset.sexo).slice().sort((a, b) => b.est_taxa - a.est_taxa);
-    const limiteUnid = tb.dataset.sexo === 'Feminino' ? 100 : 137.5;
-    const borda = 'border:1px solid #000000;padding:3pt 5pt;';
-    tb.replaceChildren(...rs.map((r) => {
-      const tr = document.createElement('tr');
-      tr.dataset.key = String(r.unidade_id);
-      const cel = (txt, num, forte) => {
-        const td = document.createElement('td');
-        td.setAttribute('style', borda + (num ? 'text-align:right;white-space:nowrap;' : 'text-align:left;'));
-        if (forte) { const b = document.createElement('b'); b.textContent = txt; td.append(b); } else td.textContent = txt;
-        return td;
-      };
-      tr.append(
-        cel(r.unidade, false, false),
-        cel(`${lsPct(r.sa_taxa)} (${lsInt(r.sa_pop)}/${lsInt(r.sa_cap)})`, true, r.sa_taxa > 100),
-        r.mista
-          ? cel(`${lsPct(r.est_taxa)} (${lsInt(r.est_pop)}/${lsInt(r.est_cap)})`, true, r.est_taxa > limiteUnid)
-          : cel('unidade só de semiaberto', true, false),
-      );
-      return tr;
-    }));
-  });
-
-  // Campos da manifestação: o texto acompanha o que se digita no formulário.
-  dash.draw('campo', (el) => {
-    const inp = document.getElementById('f-' + el.dataset.campo);
-    const v = inp ? inp.value.trim() : '';
-    if (v) { el.textContent = v; return; }
-    const m = document.createElement('span');
-    m.className = 'ls-mark';
-    m.textContent = el.dataset.vazio || '[preencher]';
-    el.replaceChildren(m);
-  });
 
   window.lsOrdem = { b: { k: 'ocupacao', dir: -1 }, u: { k: 'ocupacao', dir: -1 }, f: { k: 'f_taxa', dir: -1 } };
   const LS_TABELAS = { b: 'tabela', u: 'tabela-unid', f: 'tabela-fechado' };
@@ -1724,109 +1587,6 @@ a { color: inherit; }
   document.querySelectorAll('#ls-traj-serie').forEach((i) => i.addEventListener('change', () => dash.draw('trajetoria')));
   document.querySelectorAll('#ls-f-busca').forEach((i) => i.addEventListener('input', () => dash.draw('tabela-fechado')));
   document.querySelectorAll('#ls-f-raj4, #ls-f-acima, #ls-f-mistas').forEach((i) => i.addEventListener('change', () => dash.draw('tabela-fechado')));
-
-  // ---------- Manifestação ----------
-  const LS_GUARDA = ['cidade', 'defensor', 'oab'];
-  const lsGuardado = (k) => { try { return localStorage.getItem('ls-peca-' + k) || ''; } catch (e) { return ''; } };
-  const lsGuardar = (k, v) => { try { localStorage.setItem('ls-peca-' + k, v); } catch (e) { /* sem armazenamento */ } };
-  LS_GUARDA.forEach((k) => document.querySelectorAll('#f-' + k).forEach((inp) => {
-    const v = lsGuardado(k);
-    if (v && !inp.value) inp.value = v;
-  }));
-  document.querySelectorAll('.ls-form input').forEach((inp) => inp.addEventListener('input', () => {
-    const k = inp.id.replace(/^f-/, '');
-    if (LS_GUARDA.includes(k)) lsGuardar(k, inp.value.trim());
-    dash.draw('campo');
-  }));
-
-  const lsVariante = () => {
-    const v = (document.querySelector('#f-var') || {}).value || 'm';
-    document.querySelectorAll('#peca [data-var]').forEach((el) => { el.hidden = el.dataset.var !== v; });
-  };
-  document.querySelectorAll('#f-var').forEach((sel) => sel.addEventListener('change', lsVariante));
-
-  // Quem assina: Defensoria Pública ou advocacia
-  const lsPapel = () => {
-    const p = (document.querySelector('#f-papel') || {}).value || 'd';
-    document.querySelectorAll('[data-papel]').forEach((el) => { el.hidden = el.dataset.papel !== p; });
-  };
-  document.querySelectorAll('#f-papel').forEach((sel) => {
-    const v = lsGuardado('papel');
-    if (v === 'a' || v === 'd') sel.value = v;
-    sel.addEventListener('change', () => { lsGuardar('papel', sel.value); lsPapel(); });
-  });
-  lsPapel();
-
-  const lsCriterios = () => {
-    const marcados = new Set([...document.querySelectorAll('.f-crit')].filter((c) => c.checked).map((c) => c.value));
-    document.querySelectorAll('#peca [data-crit]').forEach((li) => {
-      li.hidden = li.dataset.crit === '0' ? marcados.size > 0 : !marcados.has(li.dataset.crit);
-    });
-  };
-  document.querySelectorAll('.f-crit').forEach((c) => c.addEventListener('change', lsCriterios));
-  lsVariante();
-  lsCriterios();
-
-  // Cópia: HTML com estilos em linha (Word e CKEditor) e texto puro como alternativa.
-  const LS_ATRIB = ['style', 'type', 'colspan', 'rowspan'];
-  const lsPecaLimpa = () => {
-    const peca = document.getElementById('peca');
-    if (!peca) return null;
-    const c = peca.cloneNode(true);
-    c.querySelectorAll('[hidden]').forEach((e) => e.remove());
-    c.querySelectorAll('.ls-mark').forEach((e) => e.setAttribute('style', 'background-color:#fff3c4;'));
-    c.querySelectorAll('div').forEach((d) => d.replaceWith(...d.childNodes));
-    c.querySelectorAll('*').forEach((e) => [...e.attributes].forEach((a) => { if (!LS_ATRIB.includes(a.name)) e.removeAttribute(a.name); }));
-    const wrap = document.createElement('div');
-    wrap.setAttribute('style', peca.getAttribute('style') || 'font-family:Arial, Helvetica, sans-serif;font-size:12pt;');
-    wrap.append(...c.childNodes);
-    return wrap;
-  };
-  const lsLinha = (n) => {
-    const c = n.cloneNode(true);
-    c.querySelectorAll('br').forEach((b) => b.replaceWith('\n'));
-    return c.textContent.split('\n').map((s) => s.replace(/\s+/g, ' ').trim()).join('\n').trim();
-  };
-  const lsTexto = (root) => {
-    const out = [];
-    [...root.children].forEach((n) => {
-      const tag = n.tagName;
-      if (tag === 'TABLE') out.push([...n.querySelectorAll('tr')].map((tr) => [...tr.children].map(lsLinha).join(' | ')).join('\n'));
-      else if (tag === 'OL') out.push([...n.children].map((li, i) => `${String.fromCharCode(97 + i)}) ${lsLinha(li)}`).join('\n'));
-      else if (tag === 'UL') out.push([...n.children].map((li) => `- ${lsLinha(li)}`).join('\n'));
-      else out.push(lsLinha(n));
-    });
-    return out.filter(Boolean).join('\n\n');
-  };
-  const lsCopiar = (btn, comHtml) => {
-    const estado = (n) => btn.querySelectorAll('[data-st]').forEach((s) => { s.hidden = s.dataset.st !== String(n); });
-    const ok = () => { estado(1); setTimeout(() => estado(0), 5000); };
-    const selecionar = () => { const p = document.getElementById('peca'); const sel = window.getSelection(); if (p && sel) sel.selectAllChildren(p); estado(2); };
-    const wrap = lsPecaLimpa();
-    if (!wrap) return;
-    const texto = lsTexto(wrap);
-    const html = '<html><head><meta charset="utf-8"></head><body>' + wrap.outerHTML + '</body></html>';
-    let feito = false;
-    const noEvento = (e) => {
-      if (!e.clipboardData) return;
-      if (comHtml) e.clipboardData.setData('text/html', html);
-      e.clipboardData.setData('text/plain', texto);
-      e.preventDefault();
-      feito = true;
-    };
-    document.addEventListener('copy', noEvento);
-    try { document.execCommand('copy'); } catch (e) { /* segue para a próxima via */ }
-    document.removeEventListener('copy', noEvento);
-    if (feito) { ok(); return; }
-    try {
-      const p = comHtml && window.ClipboardItem
-        ? navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([texto], { type: 'text/plain' }) })])
-        : navigator.clipboard.writeText(texto);
-      p.then(ok, selecionar);
-    } catch (e) { selecionar(); }
-  };
-  document.querySelectorAll('#ls-copiar-rico').forEach((b) => b.addEventListener('click', () => lsCopiar(b, true)));
-  document.querySelectorAll('#ls-copiar-texto').forEach((b) => b.addEventListener('click', () => lsCopiar(b, false)));
 
   // ---------- Exportação: planilha (.xlsx) e CSV, montadas no navegador ----------
   window.lsTabelas = () => {
