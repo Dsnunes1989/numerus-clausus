@@ -48,6 +48,36 @@ def ler_variaveis(texto):
     return vals
 
 
+def ler_data_sap(texto, hoje):
+    """Lê a data da população publicada pela SAP e devolve AAAA-MM-DD, ou None.
+
+    Aceita os formatos já usados pela SAP: "23/dez." (até 23/12/2026) e
+    "28/12/2026" (desde 28/12/2026), além de variações próximas ("23/dez/2026",
+    "28/12", "28/12/26", "28-12-2026", "28.12.2026"). Sem ano, vale o ano corrente,
+    ou o anterior se o mês ainda não chegou (virada do ano). Recusa datas
+    impossíveis e datas mais de um dia à frente de hoje."""
+    t = (texto or "").strip().lower()
+    m = re.match(r"(\d{1,2})\s*[/.\-]\s*([a-zç]{3})[a-zç]*\.?\s*(?:[/.\-]\s*(\d{2,4}))?", t)
+    if m and m.group(2) in MESES:
+        dia, mes, ano = int(m.group(1)), MESES[m.group(2)], m.group(3)
+    else:
+        m = re.match(r"(\d{1,2})\s*[/.\-]\s*(\d{1,2})(?:\s*[/.\-]\s*(\d{2,4}))?(?!\d)", t)
+        if not m:
+            return None
+        dia, mes, ano = int(m.group(1)), int(m.group(2)), m.group(3)
+    if ano is None:
+        ano = hoje.year - 1 if mes > hoje.month else hoje.year
+    else:
+        ano = int(ano) + (2000 if len(ano) == 2 else 0)
+    try:
+        d = datetime.date(ano, mes, dia)
+    except ValueError:
+        return None
+    if d > hoje + datetime.timedelta(days=1) or d.year < 2020:
+        return None
+    return d.isoformat()
+
+
 def num(v):
     d = re.sub(r"\D", "", v or "")
     return int(d) if d else None
@@ -74,14 +104,11 @@ def main():
     texto = bruto.decode("utf-8", errors="replace")
     vals = ler_variaveis(texto)
 
-    dm = re.match(r"(\d{1,2})/([a-zç]{3})", vals.get("datapoptotal2", "").lower())
-    if not dm:
+    hoje = datetime.datetime.now(BRT).date()
+    data = ler_data_sap(vals.get("datapoptotal2"), hoje)
+    if not data:
         resumo_saida(f"ERRO: data da população (datapoptotal2) ausente ou ilegível: {vals.get('datapoptotal2')!r}")
         sys.exit(2)
-    dia, mes = int(dm.group(1)), MESES[dm.group(2)]
-    hoje = datetime.datetime.now(BRT).date()
-    ano = hoje.year - 1 if mes > hoje.month else hoje.year
-    data = datetime.date(ano, mes, dia).isoformat()
 
     cat = json.load(open(os.path.join(DADOS, "catalogo.json"), encoding="utf-8"))["rows"]
     caminho_hist = os.path.join(DADOS, "historico.json")

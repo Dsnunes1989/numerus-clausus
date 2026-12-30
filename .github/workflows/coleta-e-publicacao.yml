@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Testar a leitura da data da SAP
+        run: python3 -m unittest discover coleta/testes
       - name: Coletar a população publicada pela SAP
         run: python3 coleta/atualizar.py
       - name: Gravar no repositório
